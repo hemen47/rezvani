@@ -1,0 +1,25 @@
+# Local test: run the app container against the PostgreSQL installed on this machine.
+# Usage:  docker compose -f compose.local.yaml --env-file .env.docker up -d --build
+name: rezvani-local
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        REGISTRY: ${DOCKER_REGISTRY:-}
+    image: rezvani-app:latest
+    env_file: .env.docker
+    environment:
+      APP_URL: http://localhost:${APP_PORT:-58429}
+      APP_DEBUG: "true"
+      DB_HOST: host.docker.internal
+      DB_PORT: 5432
+      DB_DATABASE: rezvani
+      DB_USERNAME: postgres
+      DB_PASSWORD: ""
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${APP_PORT:-58429}:80"
