@@ -27,10 +27,8 @@ services:
   db:
     image: ${DOCKER_REGISTRY:-}postgres:17-alpine
     restart: unless-stopped
-    environment:
-      POSTGRES_DB: ${DB_DATABASE:-rezvani}
-      POSTGRES_USER: ${DB_USERNAME:-rezvani}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env.docker}
+    # POSTGRES_DB / POSTGRES_USER / POSTGRES_PASSWORD come from .env.docker
+    env_file: .env.docker
     ports:
       - "127.0.0.1:${DB_FORWARD_PORT:-53989}:5432"
     volumes:
