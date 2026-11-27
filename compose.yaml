@@ -11,7 +11,7 @@ services:
     restart: unless-stopped
     env_file: .env.docker
     ports:
-      - "${APP_PORT:-58429}:80"
+      - "127.0.0.1:${APP_PORT:-58429}:80"
     volumes:
       - app-storage:/var/www/html/storage
     depends_on:
